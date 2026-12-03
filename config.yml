@@ -1,0 +1,53 @@
+backend:
+  name: github
+  repo: VOTRE-NOM-UTILISATEUR/VOTRE-REPO-ORVANE
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+site_url: https://VOTRE-SITE.netlify.app
+display_url: https://VOTRE-SITE.netlify.app
+
+collections:
+  - name: "trips"
+    label: "Sorties / Rendez-vous"
+    files:
+      - name: "trips"
+        label: "Gestion des sorties"
+        file: "content/trips.json"
+        format: "json"
+        fields:
+          - label: "Sorties"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.date}}"
+            fields:
+              - {label: "Titre", name: "title", widget: "string"}
+              - {label: "Date", name: "date", widget: "string"}
+              - {label: "Lieu", name: "location", widget: "string"}
+              - {label: "Prix", name: "price", widget: "string"}
+              - {label: "Nombre total de places", name: "seats", widget: "number", value_type: "int", min: 1}
+              - {label: "Places restantes", name: "remaining", widget: "number", value_type: "int", min: 0}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Photo", name: "image", widget: "image", required: false}
+              - {label: "Afficher sur le site", name: "active", widget: "boolean", default: true}
+  - name: "shop"
+    label: "Boutique"
+    files:
+      - name: "products"
+        label: "Gestion des produits"
+        file: "content/products.json"
+        format: "json"
+        fields:
+          - label: "Produits"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.price}} DA"
+            fields:
+              - {label: "Nom du produit", name: "name", widget: "string"}
+              - {label: "Catégorie", name: "category", widget: "select", options: ["Randonnée", "Camping", "Accessoires", "Sécurité"]}
+              - {label: "Prix (DA)", name: "price", widget: "number", value_type: "int", min: 0}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Photo", name: "image", widget: "image"}
+              - {label: "Afficher sur le site", name: "active", widget: "boolean", default: true}

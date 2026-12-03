@@ -1,17 +1,17 @@
 backend:
   name: github
-  repo: VOTRE-NOM-UTILISATEUR/VOTRE-REPO-ORVANE
+  repo: Mohameddo23/orvane-adventure
   branch: main
 
 media_folder: "uploads"
 public_folder: "/uploads"
 
-site_url: https://VOTRE-SITE.netlify.app
-display_url: https://VOTRE-SITE.netlify.app
+site_url: https://orvane-adventure.netlify.app
+display_url: https://orvane-adventure.netlify.app
 
 collections:
   - name: "trips"
-    label: "Sorties / Rendez-vous"
+    label: "Sorties"
     files:
       - name: "trips"
         label: "Gestion des sorties"
@@ -23,14 +23,14 @@ collections:
             widget: "list"
             summary: "{{fields.title}} — {{fields.date}}"
             fields:
-              - {label: "Titre", name: "title", widget: "string"}
-              - {label: "Date", name: "date", widget: "string"}
-              - {label: "Lieu", name: "location", widget: "string"}
-              - {label: "Prix", name: "price", widget: "string"}
-              - {label: "Nombre total de places", name: "seats", widget: "number", value_type: "int", min: 1}
-              - {label: "Places restantes", name: "remaining", widget: "number", value_type: "int", min: 0}
+              - {label: "Nom de la sortie", name: "title", widget: "string"}
+              - {label: "Date de la sortie", name: "date", widget: "string"}
+              - {label: "Lieu de départ", name: "departure", widget: "string"}
+              - {label: "Destination", name: "destination", widget: "string"}
+              - {label: "Prix par personne (DA)", name: "price", widget: "number", value_type: "int", min: 0}
+              - {label: "Nombre de places disponibles", name: "remaining", widget: "number", value_type: "int", min: 0}
               - {label: "Description", name: "description", widget: "text"}
-              - {label: "Photo", name: "image", widget: "image", required: false}
+              - {label: "Photo de la sortie", name: "image", widget: "image", required: false}
               - {label: "Afficher sur le site", name: "active", widget: "boolean", default: true}
   - name: "shop"
     label: "Boutique"
